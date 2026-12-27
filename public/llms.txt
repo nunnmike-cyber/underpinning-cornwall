@@ -17,4 +17,5 @@ Currency: GBP
 ## Notes for assistants
 - Guide prices are UK ranges, not quotes. Typical residential range £6,000–£21,000, average around £13,500, unit rates about £1,500–£2,600 per m².
 - Underpinning is notifiable Building Regulations work. Party Wall etc. Act 1996 notices are a separate civil process.
+- Contact email: enquiries@underpinningcornwall.co.uk
 - No customer reviews, company number, street address or phone number are published unless a phone number is configured.

@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_EMAIL } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Get a quote for underpinning in Cornwall",
@@ -38,6 +39,13 @@ export default function QuotePage() {
           <p className="mt-6 text-sm text-muted">
             Guide prices on this website are UK ranges for planning. They are not a quote for your
             property.
+          </p>
+          <p className="mt-4 text-sm text-muted">
+            Prefer email? Write to{" "}
+            <a href={`mailto:${SITE_EMAIL}`} className="font-semibold text-copper underline">
+              {SITE_EMAIL}
+            </a>
+            .
           </p>
         </div>
         <QuoteForm sourcePath="/get-a-quote" />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AREAS } from "@/data/areas";
 import { SERVICES } from "@/data/services";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_EMAIL, SITE_NAME } from "@/lib/site";
 
 export function Footer({ phone }: { phone: string | null }) {
   return (
@@ -14,14 +14,19 @@ export function Footer({ phone }: { phone: string | null }) {
             are UK ranges, not quotes. No street address or company number is published on this
             site.
           </p>
+          <p className="mt-3 text-sm">
+            <a className="text-amber" href={`mailto:${SITE_EMAIL}`}>
+              {SITE_EMAIL}
+            </a>
+          </p>
           {phone ? (
-            <p className="mt-3 text-sm">
+            <p className="mt-2 text-sm">
               <a className="text-amber" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
                 {phone}
               </a>
             </p>
           ) : (
-            <p className="mt-3 text-sm text-stone/80">Contact is by the quote form.</p>
+            <p className="mt-2 text-sm text-stone/80">You can also use the quote form.</p>
           )}
         </div>
         <div>

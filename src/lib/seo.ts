@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { SITE_EMAIL, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export function pageMetadata({
   title,
@@ -65,6 +65,7 @@ export function businessJsonLd() {
     "@type": "HomeAndConstructionBusiness",
     name: SITE_NAME,
     url: SITE_URL,
+    email: SITE_EMAIL,
     description:
       "Enquiry service for specialist underpinning and subsidence repairs across Cornwall, including Truro and other Cornish towns.",
     areaServed: {

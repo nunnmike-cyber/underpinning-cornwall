@@ -1,6 +1,7 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_EMAIL } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Privacy notice",
@@ -41,7 +42,8 @@ export default function PrivacyPage() {
           </p>
           <h2 className="mt-8 font-serif text-2xl text-navy">Where it is stored</h2>
           <p>
-            Enquiries are stored in the website database. If a forwarding webhook is configured
+            Enquiries are emailed to the business through Web3Forms so they can be answered. A
+            copy may also be stored in the website database. If a forwarding webhook is configured
             later, the same enquiry may also be sent to that destination so it can be actioned.
             We do not sell enquiry data.
           </p>
@@ -53,9 +55,12 @@ export default function PrivacyPage() {
           <h2 className="mt-8 font-serif text-2xl text-navy">Your rights</h2>
           <p>
             Under UK GDPR you can ask for access, correction or deletion of your personal data,
-            and you can withdraw consent. Contact us by submitting a new enquiry marked as a
-            privacy request, quoting the email address you used. You can also complain to the
-            Information Commissioner’s Office.
+            and you can withdraw consent. Contact us at{" "}
+            <a href={`mailto:${SITE_EMAIL}`} className="underline">
+              {SITE_EMAIL}
+            </a>{" "}
+            or by submitting a new enquiry marked as a privacy request, quoting the email address
+            you used. You can also complain to the Information Commissioner’s Office.
           </p>
           <h2 className="mt-8 font-serif text-2xl text-navy">Google Analytics</h2>
           <p>

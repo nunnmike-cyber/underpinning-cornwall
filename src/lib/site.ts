@@ -1,7 +1,14 @@
 export const SITE_URL = "https://underpinningcornwall.co.uk";
 export const SITE_NAME = "Underpinning Cornwall";
+export const SITE_EMAIL = "enquiries@underpinningcornwall.co.uk";
 export const SITE_TAGLINE =
   "Specialist underpinning and subsidence repair enquiries across Cornwall";
+
+export const DEFAULT_WEB3FORMS_ACCESS_KEY = "3f3be44b-a34e-43b2-b754-e293be24a8db";
+
+export function getWeb3FormsAccessKey(): string {
+  return process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || DEFAULT_WEB3FORMS_ACCESS_KEY;
+}
 
 export const NAV = [
   { href: "/services", label: "Services" },
