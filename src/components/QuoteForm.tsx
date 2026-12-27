@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackGenerateLead } from "@/lib/analytics";
 
 const PROPERTY_TYPES = [
   "Terraced house",
@@ -62,6 +63,11 @@ export function QuoteForm({ defaultService, defaultLocation, sourcePath }: Quote
         setMessage(payload.message ?? "Please check the form and try again.");
         return;
       }
+      trackGenerateLead({
+        form_location: sourcePath,
+        service_type: String(data.get("service") ?? ""),
+        property_type: String(data.get("propertyType") ?? ""),
+      });
       setStatus("success");
       setMessage(
         payload.message ??

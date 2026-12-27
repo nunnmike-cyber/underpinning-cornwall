@@ -16,6 +16,7 @@ The quote form posts to `POST /api/leads`. When `DATABASE_URL` is set, enquiries
 ## Optional environment variables
 
 - `NEXT_PUBLIC_PHONE_NUMBER` — if set, click-to-call links appear. If unset, phone UI is hidden.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — optional GA4 measurement ID. Defaults to `G-LJ6R1R0NYC`.
 - `LEAD_WEBHOOK_URL` — optional HTTPS webhook that receives a copy of each stored enquiry.
 
 Do not invent a phone number, street address, company number or customer reviews.
