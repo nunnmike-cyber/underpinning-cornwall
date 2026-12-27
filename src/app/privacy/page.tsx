@@ -57,10 +57,19 @@ export default function PrivacyPage() {
             privacy request, quoting the email address you used. You can also complain to the
             Information Commissioner’s Office.
           </p>
+          <h2 className="mt-8 font-serif text-2xl text-navy">Google Analytics</h2>
+          <p>
+            This website uses Google Analytics 4 to measure aggregate traffic, such as which pages
+            are visited and whether a quote enquiry is submitted. Analytics events include only
+            non-personal context, for example the page the form was sent from, the service or
+            issue selected, and the property type. Name, email, phone number, postcode or town,
+            and the enquiry message are not sent to Google Analytics.
+          </p>
           <h2 className="mt-8 font-serif text-2xl text-navy">Cookies</h2>
           <p>
-            This website does not set advertising or analytics cookies. Essential technical
-            operation of the site does not require a cookie banner for tracking.
+            Google Analytics 4 may set cookies to distinguish visits and measure site usage in
+            aggregate. This website does not set advertising cookies. Essential technical
+            operation of the site does not rely on those analytics cookies.
           </p>
         </div>
       </article>

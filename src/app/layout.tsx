@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { getGaMeasurementId } from "@/lib/analytics";
 import { businessJsonLd } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, getPublicPhone } from "@/lib/site";
 import "./globals.css";
@@ -39,6 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const phone = getPublicPhone();
+  const gaMeasurementId = getGaMeasurementId();
   return (
     <html
       lang="en-GB"
@@ -65,6 +68,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer phone={phone} />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function gtag(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', '${gaMeasurementId}');
+          `}
+        </Script>
       </body>
     </html>
   );
