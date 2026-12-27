@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0f172a;
+  --navy-soft: #1e293b;
+  --stone: #f4efe6;
+  --stone-dark: #e7dfd2;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --copper: #c2410c;
+  --copper-dark: #9a3412;
+  --amber: #d97706;
+  --line: #d6d3d1;
+  --card: #fffdf9;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-stone: var(--stone);
+  --color-stone-dark: var(--stone-dark);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-copper: var(--copper);
+  --color-copper-dark: var(--copper-dark);
+  --color-amber: var(--amber);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.prose-site p + p {
+  margin-top: 0.9rem;
+}

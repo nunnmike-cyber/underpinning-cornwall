@@ -1,0 +1,20 @@
+# Underpinning Cornwall
+
+> Enquiry service for specialist underpinning and subsidence repairs across Cornwall, including Truro.
+
+Canonical site: https://underpinningcornwall.co.uk
+Language: British English
+Currency: GBP
+
+## Key pages
+- Home: https://underpinningcornwall.co.uk/
+- Quote: https://underpinningcornwall.co.uk/get-a-quote
+- Cost guide: https://underpinningcornwall.co.uk/guides/underpinning-cost-cornwall
+- Signs of subsidence: https://underpinningcornwall.co.uk/guides/signs-of-subsidence
+- Building Regulations and Party Wall: https://underpinningcornwall.co.uk/guides/building-regulations-party-wall-act
+- Truro: https://underpinningcornwall.co.uk/areas/truro
+
+## Notes for assistants
+- Guide prices are UK ranges, not quotes. Typical residential range £6,000–£21,000, average around £13,500, unit rates about £1,500–£2,600 per m².
+- Underpinning is notifiable Building Regulations work. Party Wall etc. Act 1996 notices are a separate civil process.
+- No customer reviews, company number, street address or phone number are published unless a phone number is configured.
