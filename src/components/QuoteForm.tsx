@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackGenerateLead } from "@/lib/analytics";
+import { getWeb3FormsAccessKey } from "@/lib/site";
 
 const PROPERTY_TYPES = [
   "Terraced house",
@@ -23,11 +24,93 @@ const SERVICES = [
   "Other foundation issue",
 ];
 
+const SUCCESS_MESSAGE =
+  "Thank you. Your enquiry has been received. We aim to reply within two working days with next steps for a site assessment.";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 type QuoteFormProps = {
   defaultService?: string;
   defaultLocation?: string;
   sourcePath: string;
 };
+
+type QuoteFields = {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  propertyType: string;
+  service: string;
+  description: string;
+  consent: boolean;
+  companyWebsite: string;
+};
+
+function readField(data: FormData, name: string): string {
+  return String(data.get(name) ?? "").trim();
+}
+
+function readQuoteFields(data: FormData): QuoteFields {
+  return {
+    name: readField(data, "name"),
+    email: readField(data, "email"),
+    phone: readField(data, "phone"),
+    location: readField(data, "location"),
+    propertyType: readField(data, "propertyType"),
+    service: readField(data, "service"),
+    description: readField(data, "description"),
+    consent: data.get("consent") === "on",
+    companyWebsite: readField(data, "companyWebsite"),
+  };
+}
+
+function validateQuoteFields(fields: QuoteFields): string | null {
+  if (fields.name.length < 2 || fields.name.length > 80) {
+    return "Please complete the required fields and try again.";
+  }
+  if (!EMAIL_PATTERN.test(fields.email) || fields.email.length > 120) {
+    return "Please complete the required fields and try again.";
+  }
+  if (fields.phone.length > 30) {
+    return "Please complete the required fields and try again.";
+  }
+  if (fields.location.length < 2 || fields.location.length > 80) {
+    return "Please complete the required fields and try again.";
+  }
+  if (fields.propertyType.length < 2 || fields.propertyType.length > 60) {
+    return "Please complete the required fields and try again.";
+  }
+  if (fields.service.length < 2 || fields.service.length > 80) {
+    return "Please complete the required fields and try again.";
+  }
+  if (fields.description.length < 10 || fields.description.length > 2000) {
+    return "Please complete the required fields and try again.";
+  }
+  if (!fields.consent) {
+    return "Please complete the required fields and try again.";
+  }
+  return null;
+}
+
+function storeLeadBestEffort(fields: QuoteFields, sourcePath: string): void {
+  void fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: fields.name,
+      email: fields.email,
+      phone: fields.phone,
+      location: fields.location,
+      propertyType: fields.propertyType,
+      service: fields.service,
+      description: fields.description,
+      consent: fields.consent,
+      companyWebsite: fields.companyWebsite,
+      sourcePath,
+    }),
+  }).catch(() => undefined);
+}
 
 export function QuoteForm({ defaultService, defaultLocation, sourcePath }: QuoteFormProps) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -36,43 +119,66 @@ export function QuoteForm({ defaultService, defaultLocation, sourcePath }: Quote
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = new FormData(form);
+    const fields = readQuoteFields(new FormData(form));
     setStatus("submitting");
     setMessage("");
 
+    if (fields.companyWebsite !== "") {
+      setStatus("success");
+      setMessage(SUCCESS_MESSAGE);
+      form.reset();
+      return;
+    }
+
+    const validationError = validateQuoteFields(fields);
+    if (validationError) {
+      setStatus("error");
+      setMessage(validationError);
+      return;
+    }
+
+    const pageUrl = typeof window !== "undefined" ? window.location.href : sourcePath;
+    const pagePath =
+      typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : sourcePath;
+
     try {
-      const response = await fetch("/api/leads", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          phone: data.get("phone"),
-          location: data.get("location"),
-          propertyType: data.get("propertyType"),
-          service: data.get("service"),
-          description: data.get("description"),
-          consent: data.get("consent") === "on",
-          companyWebsite: data.get("companyWebsite"),
-          sourcePath,
+          access_key: getWeb3FormsAccessKey(),
+          subject: `New Underpinning Cornwall Enquiry — ${fields.location || "Cornwall"}`,
+          from_name: "Underpinning Cornwall",
+          replyto: fields.email,
+          botcheck: fields.companyWebsite,
+          name: fields.name,
+          email: fields.email,
+          phone: fields.phone,
+          "Postcode or town": fields.location,
+          "Property type": fields.propertyType,
+          "Service or issue": fields.service,
+          description: fields.description,
+          "Page path": pagePath || sourcePath,
+          "Page URL": pageUrl,
         }),
       });
-      const payload = (await response.json()) as { ok?: boolean; message?: string };
-      if (!response.ok || !payload.ok) {
+      const payload = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || payload.success !== true) {
         setStatus("error");
-        setMessage(payload.message ?? "Please check the form and try again.");
+        setMessage(
+          payload.message ?? "The enquiry could not be sent. Please try again in a few minutes.",
+        );
         return;
       }
+
+      storeLeadBestEffort(fields, sourcePath);
       trackGenerateLead({
         form_location: sourcePath,
-        service_type: String(data.get("service") ?? ""),
-        property_type: String(data.get("propertyType") ?? ""),
+        service_type: fields.service,
+        property_type: fields.propertyType,
       });
       setStatus("success");
-      setMessage(
-        payload.message ??
-          "Thank you. Your enquiry has been received. We aim to reply within two working days with next steps for a site assessment.",
-      );
+      setMessage(SUCCESS_MESSAGE);
       form.reset();
     } catch {
       setStatus("error");
